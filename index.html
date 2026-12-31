@@ -372,7 +372,8 @@ function processRows(rows){
     const r = rows[i];
     if(!r || !r[0] || !String(r[0]).trim()) continue;
     data.push({
-      name:       String(r[0]).trim(),
+      // ✅ تطبيع: مسافة واحدة فقط + حذف الأطراف
+      name:       String(r[0]).replace(/\s+/g, ' ').trim(),
       date:       String(r[2] || '').trim(),
       time:       String(r[3] || '').trim(),
       room:       String(r[4] || '').trim(),
@@ -473,8 +474,10 @@ function importExcel(file){
 
 /* ================= اختيار الأستاذ ================= */
 function showTeacherPicker(){
-  const names = [...new Set(state.sessions.map(s => s.name).filter(Boolean))]
-    .sort((a,b) => a.localeCompare(b, 'ar'));
+  const names = [...new Set(
+    state.sessions.map(s => s.name).filter(Boolean)
+  )].sort((a,b) => a.localeCompare(b, 'ar'));
+
   const card = document.getElementById('teacherCard');
   card.style.display = names.length ? 'block' : 'none';
   document.getElementById('notifyCard').style.display = 'block';
@@ -557,7 +560,10 @@ function renderHeader(){
     const start = parseSessionDate(s.date, s.time);
     return start && daysBetween(today, start) === 0;
   }).length;
-  document.getElementById('headerSub').textContent = '👤 ' + state.teacher;
+
+  // ✅ معلومات مفيدة في الترويسة
+  document.getElementById('headerSub').textContent =
+    `👤 ${state.teacher} — ${mine.length} حراسة`;
   document.getElementById('todayCount').textContent = todayCount;
 }
 
@@ -597,55 +603,109 @@ function sessionCardHTML(s, showDate = true, showName = false){
 function renderHome(){
   const box = document.getElementById('homeList');
   const banner = document.getElementById('todayBanner');
+
   if(!state.teacher){
-  banner.style.display = 'none';
-  box.innerHTML = `<div class="empty"><div class="ico">👤</div>
-    <p><strong>لم تختر اسمك بعد</strong></p>
-    <p>اذهب إلى الإعدادات ثم اختر اسمك.</p>
-    <button class="btn btn-primary" 
-            style="max-width:220px;margin:16px auto 0;"
-            onclick="document.querySelector('[data-tab=settings]').click()">
-      ⚙️ الذهاب إلى الإعدادات
-    </button>
-  </div>`;
-  return;
-}
+    banner.style.display = 'none';
+    box.innerHTML = `<div class="empty"><div class="ico">👤</div>
+      <p><strong>لم تختر اسمك بعد</strong></p>
+      <p>اذهب إلى الإعدادات ثم اختر اسمك.</p>
+      <button class="btn btn-primary" 
+              style="max-width:220px;margin:16px auto 0;"
+              onclick="document.querySelector('[data-tab=settings]').click()">
+        ⚙️ الذهاب إلى الإعدادات
+      </button>
+    </div>`;
+    return;
+  }
+
   const mine = state.sessions.filter(s => s.name === state.teacher);
   if(mine.length === 0){
     banner.style.display = 'none';
-    box.innerHTML = `<div class="empty"><div class="ico">📭</div><p>لا توجد حراسات</p></div>`;
+    box.innerHTML = `<div class="empty"><div class="ico">📭</div>
+      <p>لا توجد حراسات لهذا الأستاذ</p>
+      <p style="font-size:12px;color:#999;">
+        الاسم المختار: <b>${escapeHtml(state.teacher)}</b><br>
+        إجمالي الحراسات في الجدول: ${state.sessions.length}
+      </p>
+    </div>`;
     return;
   }
+
   const now = new Date();
-  const withDates = mine.map(s => ({s, start: parseSessionDate(s.date, s.time)}))
-    .filter(x => x.start).sort((a,b) => a.start - b.start);
-  const todayList = withDates.filter(x => daysBetween(now, x.start) === 0);
-  const upcoming = withDates.filter(x => {
-    const d = daysBetween(now, x.start);
-    return d >= 1 && d <= 7;
-  });
+  const withDates = mine
+    .map(s => ({s, start: parseSessionDate(s.date, s.time)}))
+    .filter(x => x.start);
+
+  if(withDates.length === 0){
+    banner.style.display = 'none';
+    box.innerHTML = `<div class="empty"><div class="ico">⚠️</div>
+      <p>لا يمكن قراءة تواريخ الحراسات</p>
+      <p style="font-size:12px;color:#999;">
+        تأكد من صيغة التاريخ: DD/MM/YYYY<br>
+        مثال: 10/01/2027
+      </p>
+    </div>`;
+    return;
+  }
+
+  withDates.sort((a,b) => a.start - b.start);
+  const todayList    = withDates.filter(x => daysBetween(now, x.start) === 0);
+  const upcomingList = withDates.filter(x => daysBetween(now, x.start) > 0);
+  const pastList     = withDates.filter(x => daysBetween(now, x.start) < 0);
+
+  // ✅ البانر العلوي: يظهر المعلومة الأهم
   if(todayList.length > 0){
     banner.style.display = 'block';
-    document.getElementById('todayTitle').textContent = '📅 حراسات اليوم — ' +
-      now.toLocaleDateString('ar-DZ', {weekday:'long', day:'numeric', month:'long'});
-    document.getElementById('todaySub').textContent = `لديك ${todayList.length} حراسة اليوم`;
-  } else banner.style.display = 'none';
+    document.getElementById('todayTitle').textContent =
+      '📅 اليوم — ' + now.toLocaleDateString('ar-DZ',
+        {weekday:'long', day:'numeric', month:'long'});
+    document.getElementById('todaySub').textContent =
+      `لديك ${todayList.length} حراسة اليوم`;
+  } else if(upcomingList.length > 0){
+    banner.style.display = 'block';
+    const next = upcomingList[0];
+    const d = daysBetween(now, next.start);
+    document.getElementById('todayTitle').textContent =
+      d === 1 ? '📅 حراستك القادمة غداً'
+              : `📅 حراستك القادمة بعد ${d} يوم`;
+    document.getElementById('todaySub').textContent =
+      `${next.s.date} — ${next.s.time} — ${next.s.room || next.s.location}`;
+  } else {
+    banner.style.display = 'none';
+  }
 
   let html = '';
+
+  // اليوم
   if(todayList.length > 0){
-    html += `<h2 style="font-size:15px;color:var(--primary);margin:14px 0 10px;">اليوم</h2>`;
+    html += `<h2 style="font-size:15px;color:var(--primary);margin:14px 0 10px;">
+      🟢 اليوم</h2>`;
     html += todayList.map(x => sessionCardHTML(x.s, false)).join('');
   }
-  if(upcoming.length > 0){
-    html += `<h2 style="font-size:15px;color:var(--primary);margin:20px 0 10px;">القادمة (7 أيام)</h2>`;
-    html += upcoming.map(x => sessionCardHTML(x.s, true)).join('');
+
+  // ✅ القادمة: كلها بدون حد أقصى
+  if(upcomingList.length > 0){
+    html += `<h2 style="font-size:15px;color:var(--primary);margin:20px 0 10px;">
+      📅 القادمة (${upcomingList.length})</h2>`;
+    html += upcomingList.map(x => sessionCardHTML(x.s, true)).join('');
   }
-  if(todayList.length === 0 && upcoming.length === 0){
-    html = `<div class="empty"><div class="ico">✨</div><p>لا توجد حراسات قريبة</p></div>`;
+
+  // السابقة: مطوية
+  if(pastList.length > 0){
+    html += `<details style="margin-top:16px;background:#f8f9fa;
+             padding:10px;border-radius:10px;">
+      <summary style="cursor:pointer;color:#666;font-size:13px;
+               font-weight:600;list-style:none;">
+        ▶ ✓ السابقة (${pastList.length})
+      </summary>
+      <div style="opacity:.6;margin-top:10px;">
+        ${pastList.map(x => sessionCardHTML(x.s, true)).join('')}
+      </div>
+    </details>`;
   }
+
   box.innerHTML = html;
 }
-
 function renderAllList(){
   const box = document.getElementById('allList');
   
