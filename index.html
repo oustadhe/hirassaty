@@ -6,11 +6,9 @@
 <meta name="theme-color" content="#1a5490">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="حراساتي">
 <title>حراساتي</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{
   --primary:#1a5490; --primary-dark:#0d3d6e; --primary-light:#e8f0f8;
@@ -27,156 +25,108 @@ body{
 }
 header{
   background:linear-gradient(135deg,var(--primary),var(--primary-dark));
-  color:#fff; padding:18px 16px calc(18px + env(safe-area-inset-top));
+  color:#fff; padding:18px 16px;
   padding-top:calc(18px + env(safe-area-inset-top));
   position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,.15);
 }
 header h1{margin:0;font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;}
 header .sub{font-size:12.5px;opacity:.85;margin-top:4px;}
-header .badge-count{
-  background:#fff;color:var(--primary);font-size:12px;font-weight:700;
-  padding:3px 9px;border-radius:12px;margin-inline-start:auto;
-}
+header .badge-count{background:#fff;color:var(--primary);font-size:12px;font-weight:700;
+  padding:3px 9px;border-radius:12px;margin-inline-start:auto;}
 main{padding:14px;max-width:720px;margin:0 auto;}
-.tab{display:none;animation:fade .25s;}
-.tab.active{display:block;}
+.tab{display:none;}
+.tab.active{display:block;animation:fade .25s;}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-nav.bottom{
-  position:fixed;bottom:0;left:0;right:0;background:#fff;
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;
   display:flex;justify-content:space-around;
   padding:8px 0 calc(8px + env(safe-area-inset-bottom));
-  box-shadow:0 -2px 12px rgba(0,0,0,.1); z-index:99;
-  border-top:1px solid #eef2f7;
-}
-nav.bottom button{
-  background:none;border:none;flex:1;padding:6px 4px;cursor:pointer;
+  box-shadow:0 -2px 12px rgba(0,0,0,.1); z-index:99; border-top:1px solid #eef2f7;}
+nav.bottom button{background:none;border:none;flex:1;padding:6px 4px;cursor:pointer;
   color:var(--muted);font-family:inherit;font-size:11px;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  transition:color .2s;
-}
+  display:flex;flex-direction:column;align-items:center;gap:3px;}
 nav.bottom button .ico{font-size:20px;line-height:1;}
 nav.bottom button.active{color:var(--primary);font-weight:700;}
-nav.bottom button .dot{
-  width:6px;height:6px;border-radius:50%;background:var(--danger);
-  position:absolute;transform:translate(14px,-4px);
-}
-
-.card{
-  background:var(--card);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:16px;margin-bottom:12px;
-}
+.card{background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
 .card h2{margin:0 0 12px;font-size:15px;color:var(--primary);display:flex;align-items:center;gap:6px;}
-
-.session{
-  background:var(--card);border-radius:var(--radius);
+.session{background:var(--card);border-radius:var(--radius);
   box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;
-  border-right:4px solid var(--primary);position:relative;
-  transition:transform .15s;
-}
-.session:active{transform:scale(.985);}
+  border-right:4px solid var(--primary);transition:transform .15s;}
 .session.now{border-right-color:var(--danger);background:linear-gradient(90deg,#fff5f5,#fff);}
 .session.soon{border-right-color:var(--warn);}
 .session.past{opacity:.6;border-right-color:#ccc;}
 .session .row{padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
 .session .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .session .date{font-weight:700;color:var(--primary);font-size:14px;}
-.session .time{
-  background:var(--primary-light);color:var(--primary);
-  padding:3px 10px;border-radius:10px;font-size:13px;font-weight:700;
-}
-.session .status{
-  margin-inline-start:auto;font-size:11px;padding:3px 9px;border-radius:10px;
-  font-weight:700;
-}
+.session .time{background:var(--primary-light);color:var(--primary);
+  padding:3px 10px;border-radius:10px;font-size:13px;font-weight:700;}
+.session .status{margin-inline-start:auto;font-size:11px;padding:3px 9px;
+  border-radius:10px;font-weight:700;}
 .session .status.now{background:#ffe5e5;color:var(--danger);}
 .session .status.soon{background:#fff3cd;color:#856404;}
 .session .status.past{background:#f0f0f0;color:#999;}
 .session .status.today{background:#d4edda;color:#155724;}
 .session .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#555;}
-.session .meta span{display:flex;align-items:center;gap:4px;}
-.session .exam-tag{
-  display:inline-block;background:#fff3cd;color:#856404;
-  padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;
-}
-
+.session .exam-tag{display:inline-block;background:#fff3cd;color:#856404;
+  padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;}
 .empty{text-align:center;padding:50px 20px;color:var(--muted);}
 .empty .ico{font-size:56px;margin-bottom:12px;opacity:.6;}
 .empty p{margin:6px 0;font-size:14px;}
-
-input[type=text],input[type=file],select{
+input[type=text],input[type=file],input[type=url],select{
   width:100%;padding:11px 12px;border:1.5px solid #d8dee8;
   border-radius:10px;font-family:inherit;font-size:14px;background:#fff;
-  transition:border-color .2s;
-}
+  transition:border-color .2s;}
 input:focus,select:focus{outline:none;border-color:var(--primary);}
 label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;}
-.btn{
-  padding:12px 18px;border:none;border-radius:10px;cursor:pointer;
+.btn{padding:12px 18px;border:none;border-radius:10px;cursor:pointer;
   font-family:inherit;font-size:14px;font-weight:700;
-  transition:opacity .2s,transform .1s; width:100%;
-}
+  transition:opacity .2s,transform .1s; width:100%;}
 .btn:active{transform:scale(.97);}
 .btn-primary{background:var(--primary);color:#fff;}
 .btn-success{background:var(--success);color:#fff;}
 .btn-danger{background:var(--danger);color:#fff;}
 .btn-outline{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
 .btn-row{display:flex;gap:8px;margin-top:10px;}
-
-.switch{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 0;border-bottom:1px solid #eef2f7;
-}
+.switch{display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid #eef2f7;}
 .switch:last-child{border-bottom:none;}
 .switch .label{font-size:14px;font-weight:500;}
 .switch .desc{font-size:12px;color:var(--muted);margin-top:2px;}
-.toggle{
-  width:48px;height:26px;border-radius:13px;background:#d0d7de;
+.toggle{width:48px;height:26px;border-radius:13px;background:#d0d7de;
   position:relative;cursor:pointer;transition:background .25s;flex-shrink:0;
-  margin-inline-start:12px;
-}
-.toggle::after{
-  content:'';position:absolute;top:3px;right:3px;
+  margin-inline-start:12px;}
+.toggle::after{content:'';position:absolute;top:3px;right:3px;
   width:20px;height:20px;border-radius:50%;background:#fff;
-  transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2);
-}
+  transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
 .toggle.on{background:var(--success);}
 .toggle.on::after{transform:translateX(-22px);}
-
-.teacher-chip{
-  display:inline-flex;align-items:center;gap:6px;
+.teacher-chip{display:inline-flex;align-items:center;gap:6px;
   background:var(--primary-light);color:var(--primary);
   padding:8px 14px;border-radius:20px;font-size:14px;font-weight:700;
-  margin:4px 4px 4px 0;cursor:pointer;border:2px solid transparent;
-}
+  margin:4px 4px 4px 0;cursor:pointer;border:2px solid transparent;}
 .teacher-chip.selected{border-color:var(--primary);background:#fff;}
-
-.today-banner{
-  background:linear-gradient(135deg,var(--primary),#2c6fb8);
-  color:#fff;padding:18px;border-radius:var(--radius);
-  margin-bottom:14px;box-shadow:var(--shadow);
-}
+.today-banner{background:linear-gradient(135deg,var(--primary),#2c6fb8);
+  color:#fff;padding:18px;border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow);}
 .today-banner h3{margin:0 0 4px;font-size:17px;}
 .today-banner p{margin:0;font-size:13px;opacity:.9;}
-
-.wake-indicator{
-  display:none;position:fixed;top:calc(env(safe-area-inset-top) + 10px);
-  left:50%;transform:translateX(-50%);
-  background:var(--danger);color:#fff;padding:6px 14px;border-radius:20px;
-  font-size:12px;font-weight:700;z-index:200;
-  box-shadow:0 4px 12px rgba(231,76,60,.4);
-  animation:pulse 1.5s infinite;
-}
+.wake-indicator{display:none;position:fixed;top:calc(env(safe-area-inset-top) + 10px);
+  left:50%;transform:translateX(-50%);background:var(--danger);color:#fff;
+  padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;z-index:200;
+  box-shadow:0 4px 12px rgba(231,76,60,.4);animation:pulse 1.5s infinite;}
 .wake-indicator.on{display:block;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
-
-.toast{
-  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
   background:#333;color:#fff;padding:12px 20px;border-radius:24px;
-  font-size:14px;z-index:300;opacity:0;transition:all .3s;
-  pointer-events:none;max-width:85%;text-align:center;
-}
+  font-size:14px;z-index:300;opacity:0;transition:all .3s;pointer-events:none;
+  max-width:85%;text-align:center;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.sync-info{font-size:12px;color:#666;margin-top:8px;text-align:center;}
+.sync-info b{color:var(--primary);}
+.loading{display:inline-block;width:14px;height:14px;border:2px solid #cbd5e0;
+  border-top-color:var(--primary);border-radius:50%;animation:spin .7s linear infinite;
+  vertical-align:middle;margin-inline-end:6px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.url-help{font-size:11.5px;color:#888;margin-top:6px;line-height:1.6;}
 </style>
 </head>
 <body>
@@ -189,7 +139,6 @@ label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;
 </header>
 
 <main>
-  <!-- تبويب الرئيسية -->
   <section class="tab active" id="tab-home">
     <div class="today-banner" id="todayBanner" style="display:none;">
       <h3 id="todayTitle">اليوم</h3>
@@ -198,23 +147,45 @@ label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;
     <div id="homeList"></div>
   </section>
 
-  <!-- تبويب كل الحراسات -->
   <section class="tab" id="tab-all">
     <div class="card">
-      <input type="text" id="searchInput" placeholder="🔍 ابحث بالتاريخ أو القاعة..." style="margin-bottom:10px;">
+      <input type="text" id="searchInput" placeholder="🔍 ابحث..." style="margin-bottom:10px;">
       <select id="filterDate" style="margin-bottom:8px;"><option value="">كل التواريخ</option></select>
-      <select id="filterLocation" style="margin-bottom:8px;"><option value="">كل المواقع</option></select>
+      <select id="filterLocation"><option value="">كل المواقع</option></select>
     </div>
     <div id="allList"></div>
   </section>
 
-  <!-- تبويب الإعدادات -->
   <section class="tab" id="tab-settings">
-    <div class="card" id="setupCard">
-      <h2>📁 استيراد الجدول</h2>
-      <p style="font-size:13px;color:#666;margin:0 0 12px;">
-        حمّل ملف Excel الخاص بالحراسات (نفس الصيغة الأصلية).
+
+    <!-- 🆕 Google Sheets -->
+    <div class="card">
+      <h2>☁️ ربط Google Sheets</h2>
+      <p style="font-size:13px;color:#666;margin:0 0 10px;">
+        الصق رابط النشر (CSV) من Google Sheets للمزامنة التلقائية.
       </p>
+      <input type="url" id="sheetUrlInput"
+        placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+      <div class="url-help">
+        من الجدول: <b>File → Share → Publish to web → CSV</b> ثم انسخ الرابط.
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btnSync">🔄 مزامنة الآن</button>
+        <button class="btn btn-outline" id="btnTestUrl">🧪 اختبار</button>
+      </div>
+      <div class="switch" style="margin-top:14px;">
+        <div>
+          <div class="label">المزامنة التلقائية</div>
+          <div class="desc">تحديث كل 10 دقائق</div>
+        </div>
+        <div class="toggle" id="togAutoSync"></div>
+      </div>
+      <div class="sync-info" id="syncInfo"></div>
+    </div>
+
+    <!-- Excel محلي -->
+    <div class="card">
+      <h2>📁 استيراد من ملف Excel (بديل)</h2>
       <input type="file" id="fileInput" accept=".xlsx,.xls,.csv">
       <div id="fileInfo" style="font-size:12.5px;color:#666;margin-top:10px;"></div>
     </div>
@@ -222,7 +193,7 @@ label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;
     <div class="card" id="teacherCard" style="display:none;">
       <h2>👤 اختر اسمك</h2>
       <p style="font-size:13px;color:#666;margin:0 0 10px;">
-        اضغط على اسمك لتفعيل الحراسات الخاصة بك والتنبيهات.
+        اضغط على اسمك لتفعيل الحراسات الخاصة بك.
       </p>
       <div id="teacherList"></div>
     </div>
@@ -230,31 +201,23 @@ label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;
     <div class="card" id="notifyCard" style="display:none;">
       <h2>🔔 التنبيهات</h2>
       <div class="switch">
-        <div>
-          <div class="label">تنبيه قبل 15 دقيقة</div>
-          <div class="desc">إشعار صوتي وبصري قبل موعد الحراسة</div>
-        </div>
+        <div><div class="label">تنبيه قبل 15 دقيقة</div>
+        <div class="desc">إشعار صوتي قبل موعد الحراسة</div></div>
         <div class="toggle on" id="tog15"></div>
       </div>
       <div class="switch">
-        <div>
-          <div class="label">تنبيه عند بدء الحراسة</div>
-          <div class="desc">تنبيه مباشر عند حلول التوقيت</div>
-        </div>
+        <div><div class="label">تنبيه عند بدء الحراسة</div>
+        <div class="desc">تنبيه مباشر عند التوقيت</div></div>
         <div class="toggle on" id="togStart"></div>
       </div>
       <div class="switch">
-        <div>
-          <div class="label">الصوت</div>
-          <div class="desc">تشغيل نغمة تنبيه</div>
-        </div>
+        <div><div class="label">الصوت</div>
+        <div class="desc">نغمة تنبيه</div></div>
         <div class="toggle on" id="togSound"></div>
       </div>
       <div class="switch">
-        <div>
-          <div class="label">إبقاء الشاشة مضاءة</div>
-          <div class="desc">لوضع المراقبة (استهلاك بطارية أعلى)</div>
-        </div>
+        <div><div class="label">إبقاء الشاشة مضاءة</div>
+        <div class="desc">وضع المراقبة</div></div>
         <div class="toggle" id="togWake"></div>
       </div>
       <div class="btn-row">
@@ -270,166 +233,239 @@ label{display:block;font-size:13px;font-weight:600;color:#555;margin:12px 0 6px;
         <button class="btn btn-outline" id="btnExport">تصدير نسخة</button>
         <button class="btn btn-danger" id="btnReset">مسح الكل</button>
       </div>
-      <p style="font-size:12px;color:#999;margin:12px 0 0;text-align:center;">
-        التطبيق يعمل بدون إنترنت بعد التثبيت.
-      </p>
     </div>
+
   </section>
 </main>
 
 <nav class="bottom">
-  <button data-tab="home" class="active">
-    <span class="ico">🏠</span><span>الرئيسية</span>
-  </button>
-  <button data-tab="all">
-    <span class="ico">📋</span><span>كل الحراسات</span>
-  </button>
-  <button data-tab="settings">
-    <span class="ico">⚙️</span><span>الإعدادات</span>
-  </button>
+  <button data-tab="home" class="active"><span class="ico">🏠</span><span>الرئيسية</span></button>
+  <button data-tab="all"><span class="ico">📋</span><span>الحراسات</span></button>
+  <button data-tab="settings"><span class="ico">⚙️</span><span>الإعدادات</span></button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-/* ============================================================
-   حالة التطبيق
-   ============================================================ */
-const STORAGE_KEY = 'horasat_v2';
+/* ================= حالة التطبيق ================= */
+const STORAGE_KEY = 'horasat_v3';
 const state = {
   sessions: [],
   teacher: '',
-  settings: { notify15: true, notifyStart: true, sound: true, wakeLock: false }
+  sheetUrl: '',
+  lastSync: 0,
+  settings: {
+    notify15: true, notifyStart: true, sound: true, wakeLock: false,
+    autoSync: false
+  }
 };
-let audioCtx = null;
-let wakeLock = null;
-let checkTimer = null;
+let audioCtx = null, wakeLock = null, checkTimer = null, syncTimer = null;
 const notified = new Set();
 
-/* ============================================================
-   التخزين المحلي
-   ============================================================ */
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
 }
-function loadState() {
-  try {
+function loadState(){
+  try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
+    if(raw){
       const d = JSON.parse(raw);
       state.sessions = d.sessions || [];
       state.teacher = d.teacher || '';
+      state.sheetUrl = d.sheetUrl || '';
+      state.lastSync = d.lastSync || 0;
       state.settings = Object.assign(state.settings, d.settings || {});
     }
-  } catch (e) {}
+  }catch(e){}
 }
 
-/* ============================================================
-   أدوات مساعدة
-   ============================================================ */
-function toast(msg) {
+/* ================= أدوات ================= */
+function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2400);
+  setTimeout(()=>el.classList.remove('show'), 2400);
 }
-
-function escapeHtml(s) {
+function escapeHtml(s){
   return String(s ?? '').replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
-function parseSessionDate(dateStr, timeStr) {
-  // dateStr: "10/01/2027" | timeStr: "08.30-10.00"
-  if (!dateStr || !timeStr) return null;
-  try {
-    const parts = dateStr.split('/').map(Number);
-    if (parts.length !== 3) return null;
-    const [d, m, y] = parts;
+function parseSessionDate(dateStr, timeStr){
+  if(!dateStr || !timeStr) return null;
+  try{
+    const p = dateStr.split('/').map(Number);
+    if(p.length !== 3) return null;
+    const [d,m,y] = p;
     const startStr = timeStr.split('-')[0].trim();
-    const [h, min] = startStr.split(/[.:]/).map(Number);
-    if (isNaN(y) || isNaN(m) || isNaN(d) || isNaN(h)) return null;
-    return new Date(y, m - 1, d, h, min || 0);
-  } catch { return null; }
+    const [h,min] = startStr.split(/[.:]/).map(Number);
+    if([y,m,d,h].some(isNaN)) return null;
+    return new Date(y, m-1, d, h, min||0);
+  }catch{ return null; }
 }
-
-function parseEndDate(dateStr, timeStr) {
-  if (!dateStr || !timeStr) return null;
-  try {
-    const parts = dateStr.split('/').map(Number);
-    if (parts.length !== 3) return null;
-    const [d, m, y] = parts;
+function parseEndDate(dateStr, timeStr){
+  if(!dateStr || !timeStr) return null;
+  try{
+    const p = dateStr.split('/').map(Number);
+    if(p.length !== 3) return null;
+    const [d,m,y] = p;
     const endStr = timeStr.split('-')[1]?.trim() || timeStr.split('-')[0].trim();
-    const [h, min] = endStr.split(/[.:]/).map(Number);
-    if (isNaN(y) || isNaN(m) || isNaN(d) || isNaN(h)) return null;
-    return new Date(y, m - 1, d, h, min || 0);
-  } catch { return null; }
+    const [h,min] = endStr.split(/[.:]/).map(Number);
+    if([y,m,d,h].some(isNaN)) return null;
+    return new Date(y, m-1, d, h, min||0);
+  }catch{ return null; }
+}
+function daysBetween(a,b){
+  return Math.round((new Date(b).setHours(0,0,0,0) - new Date(a).setHours(0,0,0,0)) / 86400000);
+}
+function formatAgo(ts){
+  if(!ts) return 'لم تتم المزامنة بعد';
+  const s = Math.floor((Date.now() - ts) / 1000);
+  if(s < 60) return 'منذ لحظات';
+  if(s < 3600) return `منذ ${Math.floor(s/60)} دقيقة`;
+  if(s < 86400) return `منذ ${Math.floor(s/3600)} ساعة`;
+  return `منذ ${Math.floor(s/86400)} يوم`;
 }
 
-function formatTime(d) {
-  return d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+/* ================= 🆕 محول CSV ================= */
+function parseCSV(text){
+  if(text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const rows = [];
+  let row = [], cur = '', inQuotes = false;
+  for(let i = 0; i < text.length; i++){
+    const c = text[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(text[i+1] === '"'){ cur += '"'; i++; }
+        else inQuotes = false;
+      } else cur += c;
+    } else {
+      if(c === '"') inQuotes = true;
+      else if(c === ','){ row.push(cur); cur = ''; }
+      else if(c === '\n' || c === '\r'){
+        if(c === '\r' && text[i+1] === '\n') i++;
+        row.push(cur); cur = '';
+        if(row.some(v => v.trim())) rows.push(row);
+        row = [];
+      } else cur += c;
+    }
+  }
+  if(cur || row.length){ row.push(cur); if(row.some(v => v.trim())) rows.push(row); }
+  return rows;
 }
 
-function daysBetween(a, b) {
-  const ms = 86400000;
-  return Math.round((b.setHours(0,0,0,0) - a.setHours(0,0,0,0)) / ms);
+/* ================= 🆕 معالجة صفوف البيانات ================= */
+function processRows(rows){
+  const data = [];
+  for(let i = 1; i < rows.length; i++){
+    const r = rows[i];
+    if(!r || !r[0] || !String(r[0]).trim()) continue;
+    data.push({
+      name:       String(r[0]).trim(),
+      date:       String(r[2] || '').trim(),
+      time:       String(r[3] || '').trim(),
+      room:       String(r[4] || '').trim(),
+      location:   String(r[5] || '').trim(),
+      assignment: String(r[6] || '').trim()
+    });
+  }
+  return data;
 }
 
-/* ============================================================
-   استيراد ملف Excel
-   ============================================================ */
+/* ================= 🆕 المزامنة من Google Sheets ================= */
+async function syncFromGoogleSheet(silent = false){
+  if(!state.sheetUrl){
+    if(!silent) toast('أدخل رابط Google Sheet أولاً');
+    return false;
+  }
+  const btn = document.getElementById('btnSync');
+  const origText = btn ? btn.innerHTML : '';
+  if(btn && !silent){ btn.disabled = true; btn.innerHTML = '<span class="loading"></span> جاري المزامنة...'; }
+
+  try{
+    const url = state.sheetUrl.trim();
+    const res = await fetch(url, {cache: 'no-store'});
+    if(!res.ok) throw new Error(`فشل الاتصال (${res.status})`);
+
+    const text = await res.text();
+    if(text.includes('<!DOCTYPE') || text.includes('<html')){
+      throw new Error('الرابط يعيد صفحة HTML. تأكد من استخدام "Publish to web" بصيغة CSV.');
+    }
+
+    const rows = parseCSV(text);
+    if(rows.length < 2) throw new Error('لا توجد بيانات في الجدول');
+
+    const data = processRows(rows);
+    if(data.length === 0) throw new Error('لم يتم العثور على صفوف صالحة');
+
+    state.sessions = data;
+    state.lastSync = Date.now();
+    saveState();
+
+    if(!state.teacher){
+      const names = [...new Set(data.map(s => s.name))];
+      if(names.length === 1) state.teacher = names[0];
+    }
+
+    renderAll();
+    showTeacherPicker();
+    updateSyncInfo();
+    if(!silent) toast(`✓ تم تحديث ${data.length} حراسة`);
+    return true;
+  } catch(err){
+    console.error(err);
+    if(!silent) toast('❌ ' + err.message);
+    return false;
+  } finally {
+    if(btn){ btn.disabled = false; btn.innerHTML = origText; }
+  }
+}
+
+function updateSyncInfo(){
+  const el = document.getElementById('syncInfo');
+  if(!el) return;
+  if(!state.lastSync){ el.innerHTML = ''; return; }
+  el.innerHTML = `آخر مزامنة: <b>${formatAgo(state.lastSync)}</b> — عدد الحراسات: <b>${state.sessions.length}</b>`;
+}
+
+/* ================= استيراد Excel محلي ================= */
 const fileInput = document.getElementById('fileInput');
 fileInput.addEventListener('change', e => {
   const file = e.target.files[0];
-  if (file) importExcel(file);
+  if(file) importExcel(file);
 });
 
-function importExcel(file) {
+function importExcel(file){
   document.getElementById('fileInfo').textContent = '⏳ جاري القراءة...';
   const reader = new FileReader();
   reader.onload = ev => {
-    try {
+    try{
       const data = new Uint8Array(ev.target.result);
       const wb = XLSX.read(data, {type:'array', cellDates:true});
       const ws = wb.Sheets[wb.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json(ws, {header:1, raw:false, defval:''});
 
-      state.sessions = [];
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
-        if (!r || !r[0] || String(r[0]).trim() === '') continue;
-        state.sessions.push({
-          name:       String(r[0]).trim(),
-          date:       String(r[2] || '').trim(),
-          time:       String(r[3] || '').trim(),
-          room:       String(r[4] || '').trim(),
-          location:   String(r[5] || '').trim(),
-          assignment: String(r[6] || '').trim()
-        });
-      }
+      state.sessions = processRows(rows);
       saveState();
       document.getElementById('fileInfo').textContent =
         `✅ تم استيراد ${state.sessions.length} سطر`;
       renderAll();
       showTeacherPicker();
+      updateSyncInfo();
       toast(`تم تحميل ${state.sessions.length} حراسة`);
-    } catch (err) {
+    } catch(err){
       document.getElementById('fileInfo').textContent = '❌ ' + err.message;
-      console.error(err);
     }
   };
   reader.readAsArrayBuffer(file);
 }
 
-/* ============================================================
-   اختيار الأستاذ
-   ============================================================ */
-function showTeacherPicker() {
-  const names = [...new Set(state.sessions.map(s => s.name))].sort((a,b) =>
-    a.localeCompare(b, 'ar'));
+/* ================= اختيار الأستاذ ================= */
+function showTeacherPicker(){
+  const names = [...new Set(state.sessions.map(s => s.name))]
+    .sort((a,b) => a.localeCompare(b, 'ar'));
   const card = document.getElementById('teacherCard');
-  card.style.display = 'block';
+  card.style.display = names.length ? 'block' : 'none';
   document.getElementById('notifyCard').style.display = 'block';
   document.getElementById('dataCard').style.display = 'block';
 
@@ -448,65 +484,61 @@ function showTeacherPicker() {
     }));
 }
 
-/* ============================================================
-   حساب حالة الحراسة
-   ============================================================ */
-function sessionStatus(s) {
+/* ================= حالة الحراسة ================= */
+function sessionStatus(s){
   const start = parseSessionDate(s.date, s.time);
   const end   = parseEndDate(s.date, s.time);
-  if (!start || !end) return 'unknown';
+  if(!start || !end) return 'unknown';
   const now = new Date();
   const diffStart = (start - now) / 60000;
   const diffEnd   = (end - now) / 60000;
-  if (diffEnd < 0) return 'past';
-  if (diffStart <= 0 && diffEnd >= 0) return 'now';
-  if (diffStart > 0 && diffStart <= 60) return 'soon';
-  if (daysBetween(new Date(now), new Date(start)) === 0) return 'today';
+  if(diffEnd < 0) return 'past';
+  if(diffStart <= 0 && diffEnd >= 0) return 'now';
+  if(diffStart > 0 && diffStart <= 60) return 'soon';
+  if(daysBetween(now, start) === 0) return 'today';
   return 'upcoming';
 }
 
-/* ============================================================
-   العرض
-   ============================================================ */
-function renderAll() {
+/* ================= العرض ================= */
+function renderAll(){
   renderHeader();
   renderHome();
   renderAllList();
   applySettingsUI();
+  updateSyncInfo();
 }
 
-function renderHeader() {
-  if (!state.teacher) {
+function renderHeader(){
+  if(!state.teacher){
     document.getElementById('headerSub').textContent = '⚠️ اختر اسمك من الإعدادات';
     document.getElementById('todayCount').textContent = '0';
     return;
   }
   const mine = state.sessions.filter(s => s.name === state.teacher);
   const today = new Date();
-  const todaySessions = mine.filter(s => {
+  const todayCount = mine.filter(s => {
     const start = parseSessionDate(s.date, s.time);
-    return start && daysBetween(new Date(today), new Date(start)) === 0;
-  });
+    return start && daysBetween(today, start) === 0;
+  }).length;
   document.getElementById('headerSub').textContent = '👤 ' + state.teacher;
-  document.getElementById('todayCount').textContent = todaySessions.length;
+  document.getElementById('todayCount').textContent = todayCount;
 }
 
-function sessionCardHTML(s, showDate = true) {
+function sessionCardHTML(s, showDate = true){
   const status = sessionStatus(s);
   const start = parseSessionDate(s.date, s.time);
   const now = new Date();
   const diffMin = start ? Math.round((start - now) / 60000) : null;
 
   let statusLabel = '', statusClass = status;
-  if (status === 'now') statusLabel = '🔴 جارية الآن';
-  else if (status === 'soon') statusLabel = `⏳ بعد ${diffMin} دقيقة`;
-  else if (status === 'today') statusLabel = '📅 اليوم';
-  else if (status === 'past') statusLabel = '✓ منتهية';
-  else if (status === 'upcoming' && diffMin !== null) {
+  if(status === 'now') statusLabel = '🔴 جارية الآن';
+  else if(status === 'soon') statusLabel = `⏳ بعد ${diffMin} دقيقة`;
+  else if(status === 'today') statusLabel = '📅 اليوم';
+  else if(status === 'past') statusLabel = '✓ منتهية';
+  else if(status === 'upcoming' && diffMin !== null){
     const days = Math.round(diffMin / 1440);
     statusLabel = days === 1 ? 'غداً' : `بعد ${days} يوم`;
   }
-
   return `
     <div class="session ${status}">
       <div class="row">
@@ -525,322 +557,282 @@ function sessionCardHTML(s, showDate = true) {
   `;
 }
 
-function renderHome() {
+function renderHome(){
   const box = document.getElementById('homeList');
   const banner = document.getElementById('todayBanner');
-
-  if (!state.teacher) {
+  if(!state.teacher){
     banner.style.display = 'none';
-    box.innerHTML = `
-      <div class="empty">
-        <div class="ico">👤</div>
-        <p><strong>لم تختر اسمك بعد</strong></p>
-        <p>اذهب إلى <strong>الإعدادات</strong> واستورد ملف Excel ثم اختر اسمك.</p>
-      </div>`;
+    box.innerHTML = `<div class="empty"><div class="ico">👤</div>
+      <p><strong>لم تختر اسمك بعد</strong></p>
+      <p>اذهب إلى <strong>الإعدادات</strong> للمزامنة ثم اختر اسمك.</p></div>`;
     return;
   }
-
   const mine = state.sessions.filter(s => s.name === state.teacher);
-  if (mine.length === 0) {
+  if(mine.length === 0){
     banner.style.display = 'none';
-    box.innerHTML = `<div class="empty"><div class="ico">📭</div><p>لا توجد حراسات لهذا الأستاذ</p></div>`;
+    box.innerHTML = `<div class="empty"><div class="ico">📭</div><p>لا توجد حراسات</p></div>`;
     return;
   }
-
   const now = new Date();
   const withDates = mine.map(s => ({s, start: parseSessionDate(s.date, s.time)}))
-    .filter(x => x.start)
-    .sort((a,b) => a.start - b.start);
-
-  const todayList = withDates.filter(x => daysBetween(new Date(now), new Date(x.start)) === 0);
+    .filter(x => x.start).sort((a,b) => a.start - b.start);
+  const todayList = withDates.filter(x => daysBetween(now, x.start) === 0);
   const upcoming = withDates.filter(x => {
-    const d = daysBetween(new Date(now), new Date(x.start));
+    const d = daysBetween(now, x.start);
     return d >= 1 && d <= 7;
   });
-
-  if (todayList.length > 0) {
+  if(todayList.length > 0){
     banner.style.display = 'block';
     document.getElementById('todayTitle').textContent = '📅 حراسات اليوم — ' +
       now.toLocaleDateString('ar-DZ', {weekday:'long', day:'numeric', month:'long'});
-    document.getElementById('todaySub').textContent =
-      `لديك ${todayList.length} حراسة اليوم`;
-  } else {
-    banner.style.display = 'none';
-  }
+    document.getElementById('todaySub').textContent = `لديك ${todayList.length} حراسة اليوم`;
+  } else banner.style.display = 'none';
 
   let html = '';
-
-  if (todayList.length > 0) {
+  if(todayList.length > 0){
     html += `<h2 style="font-size:15px;color:var(--primary);margin:14px 0 10px;">اليوم</h2>`;
     html += todayList.map(x => sessionCardHTML(x.s, false)).join('');
   }
-
-  if (upcoming.length > 0) {
+  if(upcoming.length > 0){
     html += `<h2 style="font-size:15px;color:var(--primary);margin:20px 0 10px;">القادمة (7 أيام)</h2>`;
     html += upcoming.map(x => sessionCardHTML(x.s, true)).join('');
   }
-
-  if (todayList.length === 0 && upcoming.length === 0) {
+  if(todayList.length === 0 && upcoming.length === 0){
     html = `<div class="empty"><div class="ico">✨</div><p>لا توجد حراسات قريبة</p></div>`;
   }
-
   box.innerHTML = html;
 }
 
-function renderAllList() {
+function renderAllList(){
   const box = document.getElementById('allList');
-  if (!state.teacher) {
+  if(!state.teacher){
     box.innerHTML = `<div class="empty"><div class="ico">📋</div><p>اختر اسمك أولاً</p></div>`;
     return;
   }
-
   let mine = state.sessions.filter(s => s.name === state.teacher);
-
-  // بناء الفلاتر
   const dates = [...new Set(mine.map(s => s.date))].sort();
   const locs  = [...new Set(mine.map(s => s.location).filter(Boolean))].sort();
   fillSelect('filterDate', dates);
   fillSelect('filterLocation', locs);
-
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   const fD = document.getElementById('filterDate').value;
   const fL = document.getElementById('filterLocation').value;
-
   mine = mine.filter(s => {
-    if (q && !(s.date.includes(q) || s.room.toLowerCase().includes(q))) return false;
-    if (fD && s.date !== fD) return false;
-    if (fL && s.location !== fL) return false;
+    if(q && !(s.date.includes(q) || s.room.toLowerCase().includes(q))) return false;
+    if(fD && s.date !== fD) return false;
+    if(fL && s.location !== fL) return false;
     return true;
   });
-
-  mine.sort((a,b) => {
-    const da = parseSessionDate(a.date, a.time);
-    const db = parseSessionDate(b.date, b.time);
-    return (da || 0) - (db || 0);
-  });
-
-  if (mine.length === 0) {
-    box.innerHTML = `<div class="empty"><div class="ico">🔍</div><p>لا نتائج مطابقة</p></div>`;
+  mine.sort((a,b) => (parseSessionDate(a.date, a.time) || 0) - (parseSessionDate(b.date, b.time) || 0));
+  if(mine.length === 0){
+    box.innerHTML = `<div class="empty"><div class="ico">🔍</div><p>لا نتائج</p></div>`;
     return;
   }
   box.innerHTML = mine.map(s => sessionCardHTML(s, true)).join('');
 }
 
-function fillSelect(id, values) {
+function fillSelect(id, values){
   const sel = document.getElementById(id);
   const cur = sel.value;
-  while (sel.options.length > 1) sel.remove(1);
+  while(sel.options.length > 1) sel.remove(1);
   values.forEach(v => {
     const o = document.createElement('option');
     o.value = v; o.textContent = v;
     sel.appendChild(o);
   });
-  if (values.includes(cur)) sel.value = cur;
+  if(values.includes(cur)) sel.value = cur;
 }
 
-/* ============================================================
-   الإعدادات
-   ============================================================ */
-function applySettingsUI() {
+/* ================= الإعدادات ================= */
+function applySettingsUI(){
   const map = {
     notify15: 'tog15', notifyStart: 'togStart',
-    sound: 'togSound', wakeLock: 'togWake'
+    sound: 'togSound', wakeLock: 'togWake', autoSync: 'togAutoSync'
   };
-  Object.entries(map).forEach(([k, id]) => {
+  Object.entries(map).forEach(([k,id]) => {
     const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.toggle('on', !!state.settings[k]);
+    if(el) el.classList.toggle('on', !!state.settings[k]);
   });
-
-  if (state.settings.wakeLock) requestWakeLock();
+  if(state.settings.wakeLock) requestWakeLock();
   else releaseWakeLock();
+  setupAutoSync();
 }
 
-['tog15','togStart','togSound','togWake'].forEach(id => {
+['tog15','togStart','togSound','togWake','togAutoSync'].forEach(id => {
   const el = document.getElementById(id);
+  if(!el) return;
   el.addEventListener('click', () => {
     const key = {tog15:'notify15', togStart:'notifyStart',
-                 togSound:'sound', togWake:'wakeLock'}[id];
+                 togSound:'sound', togWake:'wakeLock', togAutoSync:'autoSync'}[id];
     state.settings[key] = !state.settings[key];
     saveState();
     applySettingsUI();
-    if (key === 'wakeLock' && state.settings[key]) initAudio();
+    if(key === 'wakeLock' && state.settings[key]) initAudio();
+    if(key === 'autoSync' && state.settings[key]){
+      toast('✓ المزامنة التلقائية مفعلة');
+      if(state.sheetUrl) syncFromGoogleSheet(true);
+    }
   });
 });
 
-/* ============================================================
-   الصوت
-   ============================================================ */
-function initAudio() {
-  if (!audioCtx) {
-    try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    } catch (e) {}
+function setupAutoSync(){
+  if(syncTimer){ clearInterval(syncTimer); syncTimer = null; }
+  if(state.settings.autoSync && state.sheetUrl){
+    syncTimer = setInterval(() => syncFromGoogleSheet(true), 10 * 60 * 1000);
   }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-function beep(times = 3, freq = 880) {
-  if (!state.settings.sound) return;
+/* ================= الصوت ================= */
+function initAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+  }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function beep(times = 3, freq = 880){
+  if(!state.settings.sound) return;
   initAudio();
-  if (!audioCtx) return;
-  for (let i = 0; i < times; i++) {
+  if(!audioCtx) return;
+  for(let i = 0; i < times; i++){
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.type = 'sine';
-    osc.frequency.value = freq;
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sine'; osc.frequency.value = freq;
     const t0 = audioCtx.currentTime + i * 0.6;
     gain.gain.setValueAtTime(0.001, t0);
     gain.gain.exponentialRampToValueAtTime(0.35, t0 + 0.05);
     gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.5);
-    osc.start(t0);
-    osc.stop(t0 + 0.55);
+    osc.start(t0); osc.stop(t0 + 0.55);
   }
 }
+function vibrate(p){ if(navigator.vibrate) navigator.vibrate(p || [200,100,200,100,200]); }
 
-function vibrate(pattern = [200, 100, 200, 100, 200]) {
-  if (navigator.vibrate) navigator.vibrate(pattern);
-}
-
-/* ============================================================
-   الإشعارات
-   ============================================================ */
-async function requestNotificationPermission() {
-  if (!('Notification' in window)) {
-    toast('الإشعارات غير مدعومة في هذا المتصفح');
-    return false;
-  }
-  if (Notification.permission === 'granted') return true;
+/* ================= الإشعارات ================= */
+async function requestNotificationPermission(){
+  if(!('Notification' in window)){ toast('الإشعارات غير مدعومة'); return false; }
+  if(Notification.permission === 'granted') return true;
   const perm = await Notification.requestPermission();
   document.getElementById('notifStatus').textContent =
-    perm === 'granted'
-      ? '✓ الإشعارات مفعّلة'
-      : '⚠️ الإشعارات مرفوضة (فعّلها من إعدادات المتصفح)';
+    perm === 'granted' ? '✓ الإشعارات مفعّلة' : '⚠️ الإشعارات مرفوضة';
   return perm === 'granted';
 }
-
-function showNotification(title, body, tag) {
-  if (!('Notification' in window)) return;
-  if (Notification.permission !== 'granted') return;
-  const opts = {
-    body, tag, renotify: true, requireInteraction: true,
-    vibrate: [200, 100, 200, 100, 200],
-    icon: 'icon.svg', badge: 'icon.svg',
-    dir: 'rtl', lang: 'ar'
-  };
-  // استخدام Service Worker إن أمكن لعرض أكثر موثوقية
-  if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+function showNotification(title, body, tag){
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  const opts = { body, tag, renotify: true, requireInteraction: true,
+    vibrate: [200,100,200,100,200], icon: 'icon.svg', badge: 'icon.svg',
+    dir: 'rtl', lang: 'ar' };
+  if(navigator.serviceWorker && navigator.serviceWorker.controller){
     navigator.serviceWorker.ready.then(reg => reg.showNotification(title, opts));
-  } else {
-    new Notification(title, opts);
-  }
+  } else new Notification(title, opts);
 }
-
 document.getElementById('btnEnableNotif').addEventListener('click', async () => {
   initAudio();
   await requestNotificationPermission();
 });
-
 document.getElementById('btnTestNotif').addEventListener('click', async () => {
   const ok = await requestNotificationPermission();
-  if (!ok) return;
-  showNotification('🔔 اختبار التنبيه',
-    'إذا رأيت هذه الرسالة، فالتنبيهات تعمل بنجاح ✓', 'test-' + Date.now());
-  beep(3);
-  vibrate();
+  if(!ok) return;
+  showNotification('🔔 اختبار', 'إذا رأيت هذه الرسالة فالتنبيهات تعمل ✓', 'test-' + Date.now());
+  beep(3); vibrate();
 });
 
-/* ============================================================
-   فحص الحراسات وتنبيهها
-   ============================================================ */
-function checkUpcoming() {
-  if (!state.teacher || state.sessions.length === 0) return;
+/* ================= فحص التنبيهات ================= */
+function checkUpcoming(){
+  if(!state.teacher || state.sessions.length === 0) return;
   const mine = state.sessions.filter(s => s.name === state.teacher);
   const now = Date.now();
-
   mine.forEach(s => {
     const start = parseSessionDate(s.date, s.time);
-    if (!start) return;
+    if(!start) return;
     const diffMin = (start - now) / 60000;
     const key = `${s.date}|${s.time}|${s.room}`;
 
-    // تنبيه قبل 15 دقيقة
-    if (state.settings.notify15 && diffMin > 0 && diffMin <= 15) {
+    if(state.settings.notify15 && diffMin > 0 && diffMin <= 15){
       const k = key + '|15';
-      if (!notified.has(k)) {
+      if(!notified.has(k)){
         notified.add(k);
         showNotification('⏰ تنبيه: حراسة بعد قليل',
-          `📅 ${s.date}\n⏰ ${s.time}\n📍 ${s.room}\n🏛️ ${s.location}`,
-          k);
-        beep(3);
-        vibrate();
+          `📅 ${s.date}\n⏰ ${s.time}\n📍 ${s.room}\n🏛️ ${s.location}`, k);
+        beep(3); vibrate();
       }
     }
-
-    // تنبيه عند بدء الحراسة
-    if (state.settings.notifyStart && diffMin >= -1 && diffMin <= 2) {
+    if(state.settings.notifyStart && diffMin >= -1 && diffMin <= 2){
       const k = key + '|0';
-      if (!notified.has(k)) {
+      if(!notified.has(k)){
         notified.add(k);
-        showNotification('🔔 حان وقت الحراسة الآن!',
-          `⏰ ${s.time}\n📍 ${s.room}\n🏛️ ${s.location}`,
-          k);
-        beep(5);
-        vibrate([300, 150, 300, 150, 300, 150, 300]);
+        showNotification('🔔 حان وقت الحراسة!',
+          `⏰ ${s.time}\n📍 ${s.room}\n🏛️ ${s.location}`, k);
+        beep(5); vibrate([300,150,300,150,300,150,300]);
       }
     }
   });
-
-  // تحديث تلقائي للواجهة إن كانت مفتوحة
-  const activeTab = document.querySelector('.tab.active');
-  if (activeTab && activeTab.id === 'tab-home') renderHome();
+  const active = document.querySelector('.tab.active');
+  if(active && active.id === 'tab-home') renderHome();
 }
-
-function startMonitoring() {
-  if (checkTimer) clearInterval(checkTimer);
-  checkTimer = setInterval(checkUpcoming, 30000); // كل 30 ثانية
+function startMonitoring(){
+  if(checkTimer) clearInterval(checkTimer);
+  checkTimer = setInterval(checkUpcoming, 30000);
   checkUpcoming();
 }
 
-/* ============================================================
-   Wake Lock (إبقاء الشاشة مضاءة)
-   ============================================================ */
-async function requestWakeLock() {
-  if (!('wakeLock' in navigator)) {
-    toast('وضع المراقبة غير مدعوم في هذا المتصفح');
-    return;
-  }
-  try {
+/* ================= Wake Lock ================= */
+async function requestWakeLock(){
+  if(!('wakeLock' in navigator)) return;
+  try{
     wakeLock = await navigator.wakeLock.request('screen');
     document.getElementById('wakeIndicator').classList.add('on');
     wakeLock.addEventListener('release', () => {
       document.getElementById('wakeIndicator').classList.remove('on');
     });
-  } catch (e) {
-    console.warn('Wake Lock failed:', e);
-  }
+  }catch(e){ console.warn(e); }
 }
-
-function releaseWakeLock() {
-  if (wakeLock) {
-    wakeLock.release().catch(() => {});
-    wakeLock = null;
-  }
+function releaseWakeLock(){
+  if(wakeLock){ wakeLock.release().catch(() => {}); wakeLock = null; }
   document.getElementById('wakeIndicator').classList.remove('on');
 }
-
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && state.settings.wakeLock) {
-    requestWakeLock();
+  if(document.visibilityState === 'visible'){
+    if(state.settings.wakeLock) requestWakeLock();
     checkUpcoming();
   }
 });
 
-/* ============================================================
-   التصدير / الاستيراد / المسح
-   ============================================================ */
+/* ================= أزرار Google Sheets ================= */
+const sheetUrlInput = document.getElementById('sheetUrlInput');
+sheetUrlInput.value = state.sheetUrl || '';
+sheetUrlInput.addEventListener('change', () => {
+  state.sheetUrl = sheetUrlInput.value.trim();
+  saveState();
+  setupAutoSync();
+});
+
+document.getElementById('btnSync').addEventListener('click', () => {
+  state.sheetUrl = sheetUrlInput.value.trim();
+  saveState();
+  syncFromGoogleSheet(false);
+});
+
+document.getElementById('btnTestUrl').addEventListener('click', async () => {
+  const url = sheetUrlInput.value.trim();
+  if(!url){ toast('الصق الرابط أولاً'); return; }
+  document.getElementById('syncInfo').innerHTML = '<span class="loading"></span> جاري الاختبار...';
+  try{
+    const res = await fetch(url, {cache:'no-store'});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    if(text.includes('<!DOCTYPE')) throw new Error('الرابط يعيد HTML — استخدم Publish to web بصيغة CSV');
+    const rows = parseCSV(text);
+    document.getElementById('syncInfo').innerHTML =
+      `✅ الرابط يعمل — عدد الصفوف: <b>${rows.length - 1}</b><br>
+       العمود الأول: <b>${escapeHtml((rows[1]||[])[0] || '—')}</b>`;
+    toast('✓ الرابط صالح');
+  }catch(err){
+    document.getElementById('syncInfo').innerHTML = `❌ ${escapeHtml(err.message)}`;
+    toast('❌ فشل الاختبار');
+  }
+});
+
+/* ================= تصدير/مسح ================= */
 document.getElementById('btnExport').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
@@ -849,68 +841,53 @@ document.getElementById('btnExport').addEventListener('click', () => {
   a.download = `حراساتي_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(url);
-  toast('✓ تم تصدير النسخة الاحتياطية');
+  toast('✓ تم التصدير');
 });
-
 document.getElementById('btnReset').addEventListener('click', () => {
-  if (!confirm('هل تريد مسح كل البيانات؟ لا يمكن التراجع.')) return;
-  state.sessions = [];
-  state.teacher = '';
+  if(!confirm('مسح كل البيانات؟')) return;
+  state.sessions = []; state.teacher = ''; state.lastSync = 0;
   localStorage.removeItem(STORAGE_KEY);
   notified.clear();
   document.getElementById('teacherCard').style.display = 'none';
   document.getElementById('notifyCard').style.display = 'none';
   document.getElementById('dataCard').style.display = 'none';
   renderAll();
-  toast('✓ تم مسح البيانات');
+  toast('✓ تم المسح');
 });
 
-/* ============================================================
-   التنقل بين التبويبات
-   ============================================================ */
+/* ================= التنقل ================= */
 document.querySelectorAll('nav.bottom button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    if (btn.dataset.tab === 'home') renderHome();
-    if (btn.dataset.tab === 'all') renderAllList();
+    if(btn.dataset.tab === 'home') renderHome();
+    if(btn.dataset.tab === 'all') renderAllList();
   });
 });
-
-/* ============================================================
-   الفلاتر في تبويب "كل الحراسات"
-   ============================================================ */
 ['searchInput','filterDate','filterLocation'].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('input', renderAllList);
-  if (el) el.addEventListener('change', renderAllList);
+  if(el){
+    el.addEventListener('input', renderAllList);
+    el.addEventListener('change', renderAllList);
+  }
 });
 
-/* ============================================================
-   Service Worker
-   ============================================================ */
-if ('serviceWorker' in navigator) {
+/* ================= Service Worker ================= */
+if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').then(reg => {
-      console.log('SW registered');
-    }).catch(err => console.log('SW failed:', err));
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW:', err));
   });
 }
 
-/* ============================================================
-   بدء التطبيق
-   ============================================================ */
+/* ================= بدء التطبيق ================= */
 loadState();
+sheetUrlInput.value = state.sheetUrl || '';
 renderAll();
 startMonitoring();
-if (state.teacher) showTeacherPicker();
-
-// إعادة الفحص عند العودة للتطبيق
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') checkUpcoming();
-});
+if(state.teacher || state.sessions.length) showTeacherPicker();
+if(state.sheetUrl && state.sessions.length === 0) syncFromGoogleSheet(true);
 window.addEventListener('focus', checkUpcoming);
 </script>
 </body>
