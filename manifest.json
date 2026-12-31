@@ -1,0 +1,22 @@
+{
+  "name": "حراساتي — حراسات الأساتذة",
+  "short_name": "حراساتي",
+  "description": "تطبيق متابعة حراسات الامتحانات مع تنبيهات فورية",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f2f5",
+  "theme_color": "#1a5490",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
